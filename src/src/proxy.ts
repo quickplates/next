@@ -46,3 +46,8 @@ export async function proxy(request: NextRequest) {
 
   return NextResponse.next({ request: { headers: headers } });
 }
+
+export const config = {
+  // Skip API routes to avoid buffering request bodies
+  matcher: ["/((?!api/).*)"],
+};
