@@ -27,6 +27,9 @@ You can configure the app at runtime using various environment variables:
   identifier of the debug user
   (default: `debug`)
 {%- endif %}
+- `{{ envprefix }}__LOCALIZATION__LOCALES__DEFAULT` -
+  locale to use when the client accepts none of the supported locales
+  (default: `en`)
 - `{{ envprefix }}__SERVER__HOST` -
   host to run the server on
   (default: `0.0.0.0`)
