@@ -16,6 +16,10 @@ export async function register() {
           port: config.apis.icanhazdadjoke.port,
           scheme: config.apis.icanhazdadjoke.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
   };
