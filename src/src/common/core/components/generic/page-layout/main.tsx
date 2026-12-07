@@ -8,7 +8,7 @@ import classes from "./styles.module.css";
 export function PageLayout({ children }: PageLayoutInput) {
   return (
     <>
-      <Notifications position="bottom-right" />
+      <Notifications />
       <Box className={classes.box}>{children}</Box>
     </>
   );
