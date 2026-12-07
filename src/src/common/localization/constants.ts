@@ -25,7 +25,6 @@ export const commonLocalizationConstants = {
         zod: plZodDataLoader(),
       },
     } satisfies { [Locale in SupportedLocale]: LocaleData },
-    default: "en" satisfies SupportedLocale,
     supported: ["en", "pl"] satisfies SupportedLocale[],
   },
 } as const;
