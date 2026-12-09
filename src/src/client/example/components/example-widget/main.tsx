@@ -1,7 +1,7 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Stack, Title } from "@mantine/core";
+import { Title } from "@mantine/core";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback } from "react";
 
@@ -61,11 +61,11 @@ export function ExampleWidget({}: ExampleWidgetInput) {
   }, [notifications.error]);
 
   return (
-    <Stack gap="xl" w="50%">
+    <>
       <Title ta="center">
         {dayjs.unix(timestamp).locale(localization.locale).format("LLLL")}
       </Title>
       <ExampleForm onError={handleError} onSubmit={handleSubmit} />
-    </Stack>
+    </>
   );
 }
