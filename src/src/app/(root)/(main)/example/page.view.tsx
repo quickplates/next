@@ -3,6 +3,7 @@ import type { Schemas } from "./schemas";
 
 import { ExampleWidget } from "../../../../client/example/components/example-widget";
 import { LoadingWidget } from "../../../../common/core/components/generic/loading-widget";
+import { Page } from "../../../../common/core/components/generic/page";
 import { Hydrated } from "../../../../isomorphic/generic/components/hydrated";
 
 export async function ExamplePageView({}: PageViewInput<
@@ -11,7 +12,9 @@ export async function ExamplePageView({}: PageViewInput<
 >) {
   return (
     <Hydrated fallback={<LoadingWidget />}>
-      <ExampleWidget />
+      <Page>
+        <ExampleWidget />
+      </Page>
     </Hydrated>
   );
 }

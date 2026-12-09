@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
+import { Button, Title } from "@mantine/core";
 import { TbRefresh } from "react-icons/tb";
 
 import type { ErrorWidgetInput } from "./types";
@@ -10,7 +10,7 @@ export function ErrorWidget({ message, reset }: ErrorWidgetInput) {
   const { localization } = useLocalization();
 
   return (
-    <Stack>
+    <>
       <Title ta="center">
         {localization.localize(
           message ?? msg({ message: "Something went wrong" }),
@@ -24,6 +24,6 @@ export function ErrorWidget({ message, reset }: ErrorWidgetInput) {
       >
         {localization.localize(msg({ message: "Retry" }))}
       </Button>
-    </Stack>
+    </>
   );
 }
