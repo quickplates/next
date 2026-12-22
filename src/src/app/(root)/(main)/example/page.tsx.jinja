@@ -7,9 +7,7 @@ import type {
   PageMetadataUtilityInput,
 } from "../../../types";
 import type { Keys } from "./types";
-
-import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
-{%- if identity and access %}
+{% if identity and access %}
 import { Authenticated } from "../../../../server/access/components/authenticated";
 {%- endif %}
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
@@ -39,11 +37,15 @@ export default async function ExamplePage({
   await connection();
 
   const queryParameters = await Schemas.Query.parseAsync(await searchParams);
+{%- if identity and access %}
 
   return (
-    <{% if identity and access %}Authenticated{% endif %}>
-      <Metadata title={await getTitle({ queryParameters: queryParameters })} />
+    <Authenticated>
       <ExamplePageView queryParameters={queryParameters} />
-    </{% if identity and access %}Authenticated{% endif %}>
+    </Authenticated>
   );
+{%- else %}
+
+  return <ExamplePageView queryParameters={queryParameters} />;
+{%- endif %}
 }
